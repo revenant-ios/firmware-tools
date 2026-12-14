@@ -9,10 +9,12 @@ into the kernel's Mach-O file.
     revenant-firmware aea-key ARCHIVE
     revenant-firmware kernelcache IMAGE HEXKEY HEXIV OUTPUT
 
-It is a project of its own and depends on nothing else in this repository:
+It is a project of its own, with no package and no code from [revenant](https://github.com/revenant-ios/revenant):
 
-    xmake build -P firmware-tools
-    xmake test -P firmware-tools
+    xmake f -m release
+    xmake build
+    xmake test
 
-The package `firmware-tools` builds this folder from a pinned commit of the repository, so the `iphoneos-firmware`
-package takes it as a host tool.
+[revenant](https://github.com/revenant-ios/revenant) builds this repository at a pinned commit through its package
+[`firmware-tools`](https://github.com/revenant-ios/revenant/tree/main/packages/f/firmware-tools), and the package
+[`iphoneos-firmware`](https://github.com/revenant-ios/revenant/tree/main/packages/i/iphoneos-firmware) takes the tool as a host tool.
